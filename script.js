@@ -22,9 +22,12 @@ const projectsGrid = document.querySelector("#projects-grid");
 function renderProjects() {
   const cards = projects
     .map(
-      (project) => `
+      (project, index) => `
         <article class="project-card">
           <div class="project-meta">
+            <div>
+              <span class="project-index">0${index + 1}</span>
+            </div>
             <div>
               <h3>${project.title}</h3>
               <ul class="project-tags" aria-label="${project.title} technologies">
@@ -34,8 +37,8 @@ function renderProjects() {
           </div>
           <p>${project.description}</p>
           <div class="project-links">
-            <a href="${project.liveUrl}" target="_blank" rel="noreferrer">Live</a>
-            <a href="${project.codeUrl}" target="_blank" rel="noreferrer">Code</a>
+            <a href="${project.liveUrl}" target="_blank" rel="noreferrer">View Project</a>
+            <a href="${project.codeUrl}" target="_blank" rel="noreferrer">GitHub</a>
           </div>
         </article>
       `

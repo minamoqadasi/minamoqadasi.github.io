@@ -93,6 +93,13 @@ body {
   background: rgba(255, 255, 255, 0.34);
 }
 
+.resume-button {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-soft) 100%);
+  border-color: transparent;
+  box-shadow: 0 10px 22px rgba(93, 62, 168, 0.18);
+}
+
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 240px;
@@ -146,6 +153,18 @@ h3 {
   margin-top: 1.5rem;
 }
 
+.intro-actions {
+  margin-top: 1.6rem;
+}
+
+.resume-button-main {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8rem 1.2rem;
+  border-radius: 999px;
+  color: #fff;
+}
+
 .intro-photo-wrap {
   justify-self: end;
   width: min(100%, 220px);
@@ -192,12 +211,12 @@ h3 {
 }
 
 .project-card {
-  padding: 1.4rem 1.5rem;
+  padding: 1.5rem;
   background:
     linear-gradient(180deg, var(--card) 0%, var(--card-tint) 100%);
   border: 1px solid rgba(143, 113, 207, 0.28);
-  border-radius: 18px;
-  box-shadow: 0 14px 30px rgba(114, 81, 179, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 16px 34px rgba(114, 81, 179, 0.1);
 }
 
 .project-meta {
@@ -205,6 +224,23 @@ h3 {
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.project-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  background: rgba(93, 62, 168, 0.1);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .project-tags {
@@ -229,6 +265,8 @@ h3 {
   display: flex;
   gap: 1rem;
   margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(143, 113, 207, 0.16);
 }
 
 .project-links a,
@@ -236,6 +274,13 @@ h3 {
   width: fit-content;
   border-bottom: 1px solid transparent;
   color: var(--accent);
+}
+
+.project-links a {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(143, 113, 207, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
 }
 
 .project-links a:hover,
@@ -271,5 +316,9 @@ code {
   .intro-photo-wrap {
     justify-self: start;
     max-width: 200px;
+  }
+
+  .intro-actions {
+    margin-top: 1.25rem;
   }
 }
