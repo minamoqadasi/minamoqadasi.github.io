@@ -1,10 +1,16 @@
 :root {
   --bg: #efe8ff;
+  --bg-soft: #f7f1ff;
+  --bg-deep: #e3d4ff;
   --text: #1f1830;
   --muted: #645b7b;
   --line: #d4c8f0;
+  --line-strong: #bca5ea;
   --card: #faf7ff;
-  --accent: #2c2342;
+  --card-tint: #f3ebff;
+  --accent: #5d3ea8;
+  --accent-soft: #8f71cf;
+  --shadow: rgba(93, 62, 168, 0.14);
 }
 
 * {
@@ -18,8 +24,10 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(circle at top left, rgba(255, 255, 255, 0.55), transparent 28%),
-    linear-gradient(180deg, #f4eeff 0%, #ece3ff 100%);
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.72), transparent 24%),
+    radial-gradient(circle at 85% 18%, rgba(162, 132, 225, 0.28), transparent 22%),
+    radial-gradient(circle at 50% 100%, rgba(124, 92, 200, 0.12), transparent 30%),
+    linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 52%, var(--bg-deep) 100%);
   color: var(--text);
   font-family: "Manrope", sans-serif;
 }
@@ -36,7 +44,7 @@ body {
   align-items: flex-start;
   gap: 1.5rem;
   padding-bottom: 2rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .brand,
@@ -52,6 +60,7 @@ body {
   font-family: "Instrument Serif", serif;
   font-size: clamp(2.1rem, 5vw, 3.25rem);
   line-height: 0.95;
+  color: var(--accent);
 }
 
 .brand-subtitle,
@@ -78,11 +87,19 @@ body {
 
 .site-nav a {
   color: var(--muted);
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(143, 113, 207, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.34);
 }
 
 .intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  align-items: center;
+  gap: 2.5rem;
   padding: 4.5rem 0 3.5rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .kicker {
@@ -91,7 +108,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent-soft);
 }
 
 h1,
@@ -100,6 +117,11 @@ h3 {
   margin: 0;
   font-family: "Instrument Serif", serif;
   font-weight: 400;
+}
+
+h2,
+h3 {
+  color: var(--accent);
 }
 
 h1 {
@@ -124,9 +146,29 @@ h3 {
   margin-top: 1.5rem;
 }
 
+.intro-photo-wrap {
+  justify-self: end;
+  width: min(100%, 220px);
+  padding: 0.5rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(237, 227, 255, 0.8));
+  border: 1px solid rgba(143, 113, 207, 0.35);
+  border-radius: 999px;
+  box-shadow: 0 16px 34px var(--shadow);
+}
+
+.intro-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 999px;
+}
+
 .section {
   padding: 2.5rem 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .section-heading {
@@ -151,9 +193,11 @@ h3 {
 
 .project-card {
   padding: 1.4rem 1.5rem;
-  background: var(--card);
-  border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, var(--card) 0%, var(--card-tint) 100%);
+  border: 1px solid rgba(143, 113, 207, 0.28);
   border-radius: 18px;
+  box-shadow: 0 14px 30px rgba(114, 81, 179, 0.08);
 }
 
 .project-meta {
@@ -174,9 +218,10 @@ h3 {
 
 .project-tags li {
   padding: 0.35rem 0.65rem;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(143, 113, 207, 0.28);
   border-radius: 999px;
-  color: var(--muted);
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.4);
   font-size: 0.9rem;
 }
 
@@ -190,18 +235,20 @@ h3 {
 .contact-links a {
   width: fit-content;
   border-bottom: 1px solid transparent;
+  color: var(--accent);
 }
 
 .project-links a:hover,
 .site-nav a:hover,
 .contact-links a:hover {
   border-color: currentColor;
+  background: rgba(255, 255, 255, 0.26);
 }
 
 code {
   padding: 0.1rem 0.35rem;
   border-radius: 0.35rem;
-  background: rgba(0, 0, 0, 0.04);
+  background: rgba(143, 113, 207, 0.12);
 }
 
 @media (max-width: 720px) {
@@ -217,6 +264,12 @@ code {
   }
 
   .intro {
+    grid-template-columns: 1fr;
     padding-top: 3rem;
+  }
+
+  .intro-photo-wrap {
+    justify-self: start;
+    max-width: 200px;
   }
 }
