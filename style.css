@@ -221,10 +221,22 @@ h3 {
 
 .project-meta {
   display: flex;
-  justify-content: space-between;
   align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 1rem; /* Adjust spacing between number and title */
+}
+
+.project-meta > div:first-child {
+  flex-shrink: 0; /* Prevents the number from shrinking */
+}
+
+.project-meta > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* Spacing between title and tags */
+}
+
+.project-meta h3 {
+  margin: 0; /* Remove default heading margin */
 }
 
 .project-index {
