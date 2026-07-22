@@ -4,15 +4,20 @@ const projects = [
     description:
       "A machine learning and data analysis project focused on the S&P 500, exploring market patterns and short-term movement prediction.",
     tags: ["Python", "Machine Learning", "Data Analysis"],
-    liveUrl: "https://github.com/minamoqadasi/sp500-analysis-ml",
     codeUrl: "https://github.com/minamoqadasi/sp500-analysis-ml",
+  },
+  {
+    title: "MyPocket Mobile Application",
+    description:
+      "A personal finance app featuring automated bank sync via Plaid, smart budget tracking, and real-time spending analytics.",
+    tags: ["Software Engineering", "React Native", "Mobile App", "Plaid API"],
+    liveUrl: "https://github.com/minamoqadasi/sp500-analysis-ml",
   },
   {
     title: "Mortgage Calculator Java",
     description:
       "A Java project that calculates mortgage payments, built to practice core programming concepts, user input handling, and financial logic.",
     tags: ["Java", "Software Development", "CLI"],
-    liveUrl: "https://github.com/minamoqadasi/mortgage-calculator-java",
     codeUrl: "https://github.com/minamoqadasi/mortgage-calculator-java",
   },
 ];
