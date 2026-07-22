@@ -11,7 +11,7 @@ const projects = [
     description:
       "A personal finance app featuring automated bank sync via Plaid, smart budget tracking, and real-time spending analytics.",
     tags: ["Software Engineering", "React Native", "Mobile App", "Plaid API"],
-    liveUrl: "https://github.com/minamoqadasi/MyPocket-finance-tarcker-app",
+    codeUrl: "https://github.com/minamoqadasi/MyPocket-finance-tarcker-app",
   },
   {
     title: "Mortgage Calculator Java",
@@ -42,7 +42,6 @@ function renderProjects() {
           </div>
           <p>${project.description}</p>
           <div class="project-links">
-            <a href="${project.liveUrl}" target="_blank" rel="noreferrer">View Project</a>
             <a href="${project.codeUrl}" target="_blank" rel="noreferrer">GitHub</a>
           </div>
         </article>
