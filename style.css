@@ -6,11 +6,12 @@
   --muted: #645b7b;
   --line: #d4c8f0;
   --line-strong: #bca5ea;
-  --card: #faf7ff;
-  --card-tint: #f3ebff;
+  --card: rgba(250, 247, 255, 0.85);
+  --card-tint: rgba(243, 235, 255, 0.85);
   --accent: #5d3ea8;
   --accent-soft: #8f71cf;
-  --shadow: rgba(93, 62, 168, 0.14);
+  --shadow: rgba(93, 62, 168, 0.12);
+  --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * {
@@ -19,6 +20,7 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -29,7 +31,10 @@ body {
     radial-gradient(circle at 50% 100%, rgba(124, 92, 200, 0.12), transparent 30%),
     linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 52%, var(--bg-deep) 100%);
   color: var(--text);
-  font-family: "Manrope", sans-serif;
+  /* Apple HIG: Native typography priority with high readability */
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Manrope", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .page-shell {
@@ -71,7 +76,7 @@ body {
   margin: 0;
   color: var(--muted);
   font-size: 1rem;
-  line-height: 1.8;
+  line-height: 1.6;
 }
 
 .brand-subtitle {
@@ -81,23 +86,40 @@ body {
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.75rem;
   padding-top: 0.35rem;
 }
 
 .site-nav a {
   color: var(--muted);
-  padding: 0.35rem 0.85rem;
+  padding: 0.4rem 0.9rem;
   border: 1px solid rgba(143, 113, 207, 0.22);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.25s var(--ease-apple);
 }
 
 .resume-button {
-  color: #fff;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-soft) 100%);
-  border-color: transparent;
-  box-shadow: 0 10px 22px rgba(93, 62, 168, 0.18);
+  color: #fff !important;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-soft) 100%) !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 14px rgba(93, 62, 168, 0.25);
+}
+
+.site-nav a:hover,
+.project-links a:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.6);
+  border-color: var(--accent-soft);
+}
+
+.site-nav a:active,
+.project-links a:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .intro {
@@ -113,7 +135,7 @@ body {
   margin: 0 0 0.85rem;
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent-soft);
 }
@@ -145,7 +167,7 @@ h2 {
 
 h3 {
   font-size: 1.8rem;
-  line-height: 1;
+  line-height: 1.1;
 }
 
 .intro-text {
@@ -160,20 +182,30 @@ h3 {
 .resume-button-main {
   display: inline-flex;
   align-items: center;
-  padding: 0.8rem 1.2rem;
+  padding: 0.8rem 1.4rem;
   border-radius: 999px;
   color: #fff;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-soft) 100%);
+  text-decoration: none;
+  font-weight: 500;
+  box-shadow: 0 6px 20px rgba(93, 62, 168, 0.25);
+  transition: transform 0.25s var(--ease-apple), box-shadow 0.25s var(--ease-apple);
+}
+
+.resume-button-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(93, 62, 168, 0.35);
 }
 
 .intro-photo-wrap {
   justify-self: end;
   width: min(100%, 220px);
   padding: 0.5rem;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(237, 227, 255, 0.8));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(237, 227, 255, 0.8));
   border: 1px solid rgba(143, 113, 207, 0.35);
   border-radius: 999px;
   box-shadow: 0 16px 34px var(--shadow);
+  backdrop-filter: blur(10px);
 }
 
 .intro-photo {
@@ -207,36 +239,46 @@ h3 {
 
 .projects-grid {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
+/* Apple HIG: Materials & Cards */
 .project-card {
-  padding: 1.5rem;
-  background:
-    linear-gradient(180deg, var(--card) 0%, var(--card-tint) 100%);
+  padding: 1.75rem;
+  background: linear-gradient(180deg, var(--card) 0%, var(--card-tint) 100%);
   border: 1px solid rgba(143, 113, 207, 0.28);
-  border-radius: 24px;
-  box-shadow: 0 16px 34px rgba(114, 81, 179, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(114, 81, 179, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: border-color 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple), transform 0.3s var(--ease-apple);
 }
 
+.project-card:hover {
+  border-color: rgba(143, 113, 207, 0.5);
+  box-shadow: 0 12px 32px rgba(114, 81, 179, 0.12);
+}
+
+/* Ensures Left Alignment next to the index badge */
 .project-meta {
   display: flex;
   align-items: flex-start;
-  gap: 1rem; /* Adjust spacing between number and title */
+  gap: 1rem;
 }
 
 .project-meta > div:first-child {
-  flex-shrink: 0; /* Prevents the number from shrinking */
+  flex-shrink: 0;
 }
 
 .project-meta > div:last-child {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem; /* Spacing between title and tags */
+  gap: 0.35rem;
 }
 
 .project-meta h3 {
-  margin: 0; /* Remove default heading margin */
+  margin: 0;
+  text-align: left; /* Guaranteed left-align */
 }
 
 .project-index {
@@ -247,71 +289,69 @@ h3 {
   height: 2.2rem;
   padding: 0 0.75rem;
   border-radius: 999px;
-  background: rgba(93, 62, 168, 0.1);
+  background: rgba(93, 62, 168, 0.08);
   color: var(--accent);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .project-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
   list-style: none;
-  margin: 0.9rem 0 0;
+  margin: 0.5rem 0 0;
   padding: 0;
 }
 
 .project-tags li {
-  padding: 0.35rem 0.65rem;
-  border: 1px solid rgba(143, 113, 207, 0.28);
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgba(143, 113, 207, 0.2);
   border-radius: 999px;
   color: var(--accent);
-  background: rgba(255, 255, 255, 0.4);
-  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.45);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.project-card p {
+  margin-top: 1rem;
 }
 
 .project-links {
   display: flex;
   gap: 1rem;
-  margin-top: 1rem;
+  margin-top: 1.25rem;
   padding-top: 1rem;
   border-top: 1px solid rgba(143, 113, 207, 0.16);
 }
 
-.project-links a,
-.contact-links a {
-  width: fit-content;
-  border-bottom: 1px solid transparent;
-  color: var(--accent);
-}
-
 .project-links a {
-  padding: 0.45rem 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1rem;
   border: 1px solid rgba(143, 113, 207, 0.24);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.45);
-}
-
-.project-links a:hover,
-.site-nav a:hover,
-.contact-links a:hover {
-  border-color: currentColor;
-  background: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s var(--ease-apple);
 }
 
 code {
-  padding: 0.1rem 0.35rem;
-  border-radius: 0.35rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
   background: rgba(143, 113, 207, 0.12);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
 }
 
 @media (max-width: 720px) {
   .site-header,
-  .section-split,
-  .project-meta {
+  .section-split {
     grid-template-columns: 1fr;
     display: grid;
   }
