@@ -11,7 +11,7 @@ const projects = [
     description:
       "A personal finance app featuring automated bank sync via Plaid, smart budget tracking, and real-time spending analytics.",
     tags: ["Software Engineering", "React Native", "Mobile App", "Plaid API"],
-    liveUrl: "https://github.com/minamoqadasi/sp500-analysis-ml",
+    liveUrl: "https://github.com/minamoqadasi/MyPocket-finance-tarcker-app",
   },
   {
     title: "Mortgage Calculator Java",
