@@ -2,8 +2,8 @@ const projects = [
   {
     title: "S&P 500 Analysis ML",
     description:
-      "A machine learning and data analysis project focused on the S&P 500, exploring market patterns and short-term movement prediction.",
-    tags: ["Python", "Machine Learning", "Data Analysis"],
+      "A Random Forest machine learning and data analysis project focused on the S&P 500, exploring market patterns and short-term movement prediction.",
+    tags: ["Python", "Machine Learning", "Random Forest", "Data Analysis"],
     codeUrl: "https://github.com/minamoqadasi/sp500-analysis-ml",
   },
   {
